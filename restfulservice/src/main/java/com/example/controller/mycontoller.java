@@ -16,11 +16,11 @@ public class mycontoller {
     public mycontoller(){
         list.add("test");
         list.add("test2");
-        booklist.add(new book("a",5,"I"));
-        booklist.add(new book("a",5,"I"));
+//        booklist.add(new book("a",5,"I"));
+//        booklist.add(new book("a",5,"I"));
     }
     ArrayList<String> list = new ArrayList();
-    ArrayList<book>  booklist = new ArrayList();
+//    ArrayList<book>  booklist = new ArrayList();
 
 //    @RequestMapping(value="/hello",method= RequestMethod.GET)
     @GetMapping("/hello")
@@ -34,10 +34,14 @@ public class mycontoller {
     }
     
     
-    @RequestMapping("/booklist")
-    public ArrayList<book> showbooklist(){
-        return booklist;
-    }
+//    @RequestMapping("/booklist")
+//    public ArrayList<book> showbooklist(){
+//        return booklist;
+//    }
+
+
+
+
     
     
 }
