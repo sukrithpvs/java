@@ -1,8 +1,10 @@
 package com.example.service;
 
+import com.example.exception.ResourceNotFoundException;
 import com.example.model.book;
 import com.example.repo.bookrepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +21,7 @@ public class bookserice {
     public List<book> getAllBooks(){
         return  br.findAll();
     }
+
     public book addonebook(@RequestBody book newbook)
     {
         br.save(newbook);
@@ -40,9 +43,10 @@ public class bookserice {
         return  br.findAll();
     }
 
-    public Optional<book> findonebook(@PathVariable int id){
-        return br.findById(id);
+    public ResponseEntity<book> findonebook(@PathVariable int id) throws ResourceNotFoundException {
+        book book1=br.findById(id).orElseThrow(()->new ResourceNotFoundException("book not found"));
 
+        return ResponseEntity.ok(book1);
     }
 
 

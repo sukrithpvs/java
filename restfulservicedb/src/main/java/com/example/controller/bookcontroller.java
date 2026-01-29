@@ -1,9 +1,11 @@
 package com.example.controller;
 
+import com.example.exception.ResourceNotFoundException;
 import com.example.model.book;
 import com.example.repo.bookrepo;
 import com.example.service.bookserice;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -36,7 +38,7 @@ public class bookcontroller {
 
 
     @GetMapping("/findbook/{id}")
-    public Optional<book> findbook(@PathVariable int id){
+    public ResponseEntity<book> findbook(@PathVariable int id) throws ResourceNotFoundException {
        return bs.findonebook(id);
 
     }
